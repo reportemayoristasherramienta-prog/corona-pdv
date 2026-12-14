@@ -40,8 +40,6 @@
   .hero-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.4rem, 4vw, 2rem); color: var(--white); letter-spacing: .01em; text-align: center; line-height: 1.25; }
   .hero-title span { color: var(--gold-light); }
   .hero-sub { font-size: .85rem; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .12em; font-weight: 500; text-align: center; }
-  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .badge { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.75); background: rgba(255,255,255,.07); }
 
   /* LAYOUT */
   .page { max-width: 760px; margin: 0 auto; padding: 32px 16px 60px; display: flex; flex-direction: column; gap: 20px; }
@@ -61,13 +59,10 @@
   .card-title { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .10em; color: var(--navy); }
   .card-body { padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
   .card-body.single { grid-template-columns: 1fr; }
-  .card-body.triple { grid-template-columns: 1fr 1fr 1fr; }
-  @media(max-width:520px){ .card-body, .card-body.triple { grid-template-columns: 1fr; } }
+  @media(max-width:520px){ .card-body { grid-template-columns: 1fr; } }
 
   /* FIELDS */
   .field { display: flex; flex-direction: column; gap: 6px; }
-  .field.span2 { grid-column: span 2; }
-  @media(max-width:520px){ .field.span2 { grid-column: span 1; } }
   label { font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-500); }
   input[type="text"], input[type="date"], input[type="time"], select, textarea {
     width: 100%; padding: 10px 14px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
@@ -82,6 +77,7 @@
   input[readonly] { color: var(--gray-500); background: var(--gray-100); cursor: default; }
   input[readonly]:focus { border-color: var(--gray-200); box-shadow: none; }
   textarea { resize: vertical; min-height: 90px; }
+  .field-hint { font-size: .72rem; color: var(--gray-500); }
 
   /* UPLOAD */
   .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -119,16 +115,11 @@
 <div class="hero">
   <div class="hero-inner">
     <div class="logo-wrap">
-      <img src="data:image/png;base64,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" alt="Corona">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAADKCAYAAACL3RbpAAAQAElEQVR4AeydzX0bSXPGq3F4uUdsBKYiMBWBqQheUjeBBy8jWCkC7UbAdQSUD6JuIh2B5AgkRyA6gqVvyz2gXU83QYIABpiZqvnCPPPDkMBMT3fVv6qrunvwMRFuJEACJEACJFCDABNIDWi8hARIgARIQIQJhF5AAl0RYLskMHACTCADNyDFJwESIIGuCDCBdEWe7ZIACZDAwAkwgQzcgBSfBEiABLoiwATSFXm2SwJtEGAbJNAgASaQBuGyahIgARLYZwJMIPtsXepGAiRAAg0SYALZCpcnSYAESIAEiggwgRSR4XESIAESIIGtBJhAtuLhSRIgga4IsN3+E2AC6b+NKCEJkAAJ9JIAE0gvzUKhSIAESKD/BJhA+m+jehLyKhIgARJomAATSMOAWT0JkAAJ7CsBJpB9tSz1IgES6IrAaNplAhmNqakoCZAACfgSYALx5cnaSIAESGA0BJhARmPq4ShKSUmABIZBgAlkGHailCRAAiTQOwJMIL0zCQUiARIgga4IVGuXCaQaL5YmARIgARJ4IMAE8gCC/0iABEiABKoRYAKpxoulSWAbAZ4jgVERYAIZlbmpLAmQAAn4EWAC8WPJmkiABEhgVAR6lUBGRZ7KkgAJkMDACTCBDNyAFJ8ESIAEuiLABNIVebZLAr0iQGFIoDoBJpDqzHgFCZAACZCAEmACUQh8kAAJkAAJVCfABFKd2aYreIwESIAERkeACWR0JqfCJEACJOBDgAnEhyNrIQES6IoA2+2MABNIZ+jZMAmQAAkMmwATyLDtR+lJgARIoDMCTCCdoe9Lw5SDBEiABOoRYAKpx41XkQAJkMDoCTCBjN4FCIAESKArAkNvlwlk6Bak/CRAAiTQEQEmkI7As1kSIAESGDoBJpChW3DM8lN3EiCBTgkwgXSKn42TAAmQwHAJMIEM13aUnARIgAS6IpDaZQJJGPiHBEiABEigKgEmkKrEWJ4ESIAESCARYAJJGPiHBNolwNZIYB8IMIHsgxWpAwmQAAl0QIAJpAPobJIESIAE9oHA/wMAAP///e6kmwAAAAZJREFUAwBlGdwckOEi/AAAAABJRU5ErkJggg==" alt="Corona">
     </div>
     <div class="hero-divider"></div>
     <h1 class="hero-title">Reporte de Visita en PDV — <span>Trade Marketing Corona</span></h1>
     <p class="hero-sub">Registro de Material Trade Marketing</p>
-    <div class="hero-badges">
-      <span class="badge">Asesor Integral</span>
-      <span class="badge">Asesor Especializado</span>
-      <span class="badge">Mercaderista</span>
-    </div>
   </div>
 </div>
 
@@ -155,7 +146,7 @@
     </div>
   </div>
 
-  <!-- Asesor -->
+  <!-- Asesor y Mayorista -->
   <div class="card">
     <div class="card-header">
       <div class="card-icon navy">
@@ -169,12 +160,9 @@
         <input type="text" name="asesor" placeholder="Ingresa tu nombre completo">
       </div>
       <div class="field">
-        <label>Rol</label>
-        <select name="rol">
-          <option value="">Seleccionar rol…</option>
-          <option>Asesor Integral</option>
-          <option>Asesor Especializado</option>
-          <option>Mercaderista</option>
+        <label>Nombre Mayorista</label>
+        <select name="mayorista" id="selectMayorista">
+          <option value="">Seleccionar mayorista…</option>
         </select>
       </div>
     </div>
@@ -188,21 +176,18 @@
       </div>
       <span class="card-title">Información del Cliente</span>
     </div>
-    <div class="card-body triple">
+    <div class="card-body">
       <div class="field">
-        <label>Código Solicitante</label>
-        <input type="text" name="codigo_solicitante" placeholder="Ej: 100234">
+        <label>Cliente Subdistribuidor</label>
+        <input type="text" name="subdistribuidor" placeholder="Nombre del subdistribuidor">
       </div>
       <div class="field">
-        <label>Nombre del Cliente</label>
-        <input type="text" name="cliente" placeholder="Razón social o nombre">
-      </div>
-      <div class="field">
-        <label>Canal</label>
-        <select name="canal">
+        <label>Segmento de PDV</label>
+        <select name="segmento_pdv">
           <option value="">Seleccionar…</option>
-          <option>Mayorista</option>
-          <option>Detallista</option>
+          <option>Ceramiquero</option>
+          <option>Ferretero</option>
+          <option>Sala de remodelación</option>
         </select>
       </div>
     </div>
@@ -216,18 +201,7 @@
       </div>
       <span class="card-title">Ubicación</span>
     </div>
-    <div class="card-body triple">
-      <div class="field">
-        <label>Zona</label>
-        <select name="zona">
-          <option value="">Seleccionar…</option>
-          <option>Eje y Valle</option>
-          <option>Antioquia</option>
-          <option>Centro</option>
-          <option>Costa</option>
-          <option>Santander</option>
-        </select>
-      </div>
+    <div class="card-body">
       <div class="field">
         <label>Departamento</label>
         <select name="departamento" id="selectDepartamento">
@@ -276,34 +250,23 @@
     </div>
   </div>
 
-  <!-- Negocio -->
+  <!-- Pedido e implementación -->
   <div class="card">
     <div class="card-header">
       <div class="card-icon gold">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       </div>
-      <span class="card-title">Negocio</span>
+      <span class="card-title">Pedido e Implementación</span>
     </div>
     <div class="card-body single">
       <div class="field">
-        <label>Negocio</label>
-        <select name="categoria" id="selectCategoria">
-          <option value="">Seleccionar negocio…</option>
-          <option>Baños y Cocinas</option>
-          <option>Revestimiento</option>
-          <option>Materiales y Pinturas</option>
-          <option>Transversal</option>
-        </select>
-      </div>
-      <div class="field" id="fieldSubcategoria" style="display:none;">
-        <label>Campaña</label>
-        <select name="subcategoria" id="selectSubcategoria">
-          <option value="">Seleccionar campaña…</option>
-        </select>
+        <label>Valor Total de Pedido Corona</label>
+        <input type="text" name="valor_pedido" id="valorPedido" inputmode="numeric" autocomplete="off" placeholder="Ej: 2500000">
+        <span class="field-hint">En pesos, solo números, sin puntos ni comas.</span>
       </div>
       <div class="field">
         <label>Descripción de la Implementación</label>
-        <textarea name="descripcion" placeholder="Describa el trabajo realizado en el punto de venta (material instalado, ubicación y observaciones relevantes) Adicionalmente adjunte un collage fotográfico como evidencia de la implementación..."></textarea>
+        <textarea name="descripcion" placeholder="Describa el trabajo realizado en el punto de venta (material instalado, ubicación y observaciones relevantes)..."></textarea>
       </div>
     </div>
   </div>
@@ -317,13 +280,22 @@
       <span class="card-title">Evidencia Fotográfica</span>
     </div>
     <div class="card-body single">
-      <div class="field">
-        <div class="upload-area" id="area-implementacion">
-          <input type="file" name="foto_implementacion" id="input-implementacion" accept="image/*">
-          <div class="upload-placeholder" id="placeholder-implementacion">
+      <div class="upload-grid">
+        <div class="upload-area" id="area-exito">
+          <input type="file" name="foto_exito" id="input-exito" accept="image/*">
+          <div class="upload-placeholder" id="placeholder-exito">
             <div class="upload-icon">📷</div>
-            <span class="tag after">● Implementación</span>
-            <span class="upload-label">Foto de la Implementación</span>
+            <span class="tag after">● Foto de éxito</span>
+            <span class="upload-label">Bloque de marca y POP</span>
+            <span class="upload-hint">Haz clic o toca para cargar</span>
+          </div>
+        </div>
+        <div class="upload-area" id="area-pedido">
+          <input type="file" name="foto_pedido" id="input-pedido" accept="image/*">
+          <div class="upload-placeholder" id="placeholder-pedido">
+            <div class="upload-icon">🧾</div>
+            <span class="tag before">● Pedido</span>
+            <span class="upload-label">Foto del pedido en visita</span>
             <span class="upload-hint">Haz clic o toca para cargar</span>
           </div>
         </div>
@@ -356,7 +328,33 @@ function fechaHoraAutomatica() {
   document.getElementById('hora').value  = horas + ':' + mins;
 }
 
-// ── 2. MUNICIPIOS DE COLOMBIA ───────────────────────────────────────────────
+// ── 2. LISTA DE MAYORISTAS ──────────────────────────────────────────────────
+// >>> EDITAR AQUÍ: reemplaza estos nombres por la lista real de mayoristas <<<
+var MAYORISTAS = [
+  'COLOMBIANA DE COMERCIO CORBETA',
+  'MATERIALES SU CONSTRUCCION',
+  'COVAL COMERCIAL'
+  'PARACONSTRUIR'
+  'FERREDISTARCO'
+  'ROJAS HERMANOS'
+  'TEXCOMERCIAL'
+  'UNIFEL'
+  'SANITARIO Y SABINCO'
+  'DISTRIBUCIONES PVC'
+  'DYNA'
+  'ALMACEN SANITARIO EJE'
+];
+
+(function cargarMayoristas() {
+  var sel = document.getElementById('selectMayorista');
+  MAYORISTAS.forEach(function(m) {
+    var opt = document.createElement('option');
+    opt.value = m; opt.textContent = m;
+    sel.appendChild(opt);
+  });
+})();
+
+// ── 3. MUNICIPIOS DE COLOMBIA ───────────────────────────────────────────────
 var municipios = {
   "Amazonas":               ["Leticia","El Encanto","La Chorrera","La Pedrera","La Victoria","Mirití-Paraná","Puerto Alegría","Puerto Arica","Puerto Nariño","Puerto Santander","Tarapacá"],
   "Antioquia":              ["Medellín","Abejorral","Abriaquí","Alejandría","Amagá","Amalfi","Andes","Angelópolis","Angostura","Anorí","Anzá","Apartadó","Arboletes","Argelia","Armenia","Barbosa","Bello","Betania","Betulia","Briceño","Buriticá","Cáceres","Caicedo","Caldas","Campamento","Cañasgordas","Caracolí","Caramanta","Carepa","Carolina del Príncipe","Caucasia","Chigorodó","Cisneros","Ciudad Bolívar","Cocorná","Concepción","Concordia","Copacabana","Dabeiba","Donmatías","Ebéjico","El Bagre","El Carmen de Viboral","El Santuario","Envigado","Fredonia","Frontino","Giraldo","Girardota","Gómez Plata","Granada","Guadalupe","Guarne","Guatapé","Heliconia","Hispania","Itagüí","Ituango","Jardín","Jericó","La Ceja","La Estrella","La Pintada","La Unión","Liborina","Maceo","Marinilla","Montebello","Murindó","Mutatá","Nariño","Necoclí","Nechí","Olaya","Peñol","Peque","Pueblorrico","Puerto Berrío","Puerto Nare","Puerto Triunfo","Remedios","Retiro","Rionegro","Sabanalarga","Sabaneta","Salgar","San Andrés de Cuerquia","San Carlos","San Francisco","San Jerónimo","San José de la Montaña","San Juan de Urabá","San Luis","San Pedro de los Milagros","San Pedro de Urabá","San Rafael","San Roque","San Vicente Ferrer","Santa Bárbara","Santa Fe de Antioquia","Santa Rosa de Osos","Santo Domingo","Segovia","Sonsón","Sopetrán","Támesis","Tarazá","Tarso","Titiribí","Toledo","Turbo","Uramita","Urrao","Valdivia","Valparaíso","Vegachí","Venecia","Vigía del Fuerte","Yalí","Yarumal","Yolombó","Yondó","Zaragoza"],
@@ -393,7 +391,7 @@ var municipios = {
   "Vichada":                ["Puerto Carreño","Cumaribo","La Primavera","Santa Rosalía"]
 };
 
-// ── 3. FILTRO DE MUNICIPIOS ─────────────────────────────────────────────────
+// ── 4. FILTRO DE MUNICIPIOS ─────────────────────────────────────────────────
 document.getElementById('selectDepartamento').addEventListener('change', function() {
   var depto = this.value;
   var sel   = document.getElementById('selectMunicipio');
@@ -415,12 +413,19 @@ document.getElementById('selectDepartamento').addEventListener('change', functio
   sel.appendChild(frag);
 });
 
-// ── 4. ENVÍO DEL FORMULARIO ─────────────────────────────────────────────────
+// ── 5. VALOR DEL PEDIDO: SOLO DÍGITOS ───────────────────────────────────────
+document.getElementById('valorPedido').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g, '');
+});
+
+// ── 6. ENVÍO DEL FORMULARIO ─────────────────────────────────────────────────
 var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxv9UlxM2clCuEOobsyP4AjUNj0n2cumyb2K9XlhpsEzrHSmhgNNYxuVI03p7oFcsGc/exec';
+
+var BTN_ENVIAR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg><span>Guardar Implementación</span>';
 
 // Convierte un File a base64 (promesa)
 function fileToBase64(file) {
-  return new Promise(function(resolve, reject) {
+  return new Promise(function(resolve) {
     if (!file || file.size === 0) { resolve(''); return; }
     var reader = new FileReader();
     reader.onload  = function(e) { resolve(e.target.result); };
@@ -435,17 +440,19 @@ document.getElementById('mainForm').addEventListener('submit', function(e) {
   var btn = document.querySelector('.btn-submit');
 
   // Validación básica de campos obligatorios
-  var asesor    = document.querySelector('[name="asesor"]').value.trim();
-  var rol       = document.querySelector('[name="rol"]').value;
-  var cliente   = document.querySelector('[name="cliente"]').value.trim();
-  var depto     = document.getElementById('selectDepartamento').value;
-  var municipio = document.getElementById('selectMunicipio').value;
+  var asesor          = document.querySelector('[name="asesor"]').value.trim();
+  var mayorista       = document.getElementById('selectMayorista').value;
+  var subdistribuidor = document.querySelector('[name="subdistribuidor"]').value.trim();
+  var segmento        = document.querySelector('[name="segmento_pdv"]').value;
+  var depto           = document.getElementById('selectDepartamento').value;
+  var municipio       = document.getElementById('selectMunicipio').value;
+  var valorPedido     = document.getElementById('valorPedido').value.trim();
 
-  if (!asesor || !rol || !cliente || !depto || !municipio) {
+  if (!asesor || !mayorista || !subdistribuidor || !segmento || !depto || !municipio || !valorPedido) {
     btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Completa los campos obligatorios</span>';
     btn.style.background = 'linear-gradient(135deg, #c62828, #e53935)';
     setTimeout(function() {
-      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg><span>Guardar Implementación</span>';
+      btn.innerHTML = BTN_ENVIAR;
       btn.style.background = '';
     }, 3000);
     return;
@@ -456,27 +463,26 @@ document.getElementById('mainForm').addEventListener('submit', function(e) {
   btn.disabled = true;
   btn.style.background = 'linear-gradient(135deg, var(--navy), var(--navy-mid))';
 
-  // Leer foto como base64
-  var fotoFile = document.querySelector('[name="foto_implementacion"]').files[0] || null;
+  // Leer fotos como base64
+  var fotoExito  = document.querySelector('[name="foto_exito"]').files[0]  || null;
+  var fotoPedido = document.querySelector('[name="foto_pedido"]').files[0] || null;
 
-  Promise.all([fileToBase64(fotoFile)])
+  Promise.all([fileToBase64(fotoExito), fileToBase64(fotoPedido)])
     .then(function(fotos) {
 
       var payload = {
-        fecha:              document.getElementById('fecha').value,
-        hora:               document.getElementById('hora').value,
-        asesor:             asesor,
-        rol:                rol,
-        codigo_solicitante: document.querySelector('[name="codigo_solicitante"]').value.trim(),
-        cliente:            cliente,
-        canal:              document.querySelector('[name="canal"]').value,
-        zona:               document.querySelector('[name="zona"]').value,
-        departamento:       depto,
-        ciudad:             municipio,
-        categoria:          document.querySelector('[name="categoria"]').value,
-        subcategoria:       document.querySelector('[name="subcategoria"]') ? document.querySelector('[name="subcategoria"]').value : '',
-        descripcion:        document.querySelector('[name="descripcion"]').value.trim(),
-        foto_implementacion: fotos[0]
+        fecha:           document.getElementById('fecha').value,
+        hora:            document.getElementById('hora').value,
+        asesor:          asesor,
+        mayorista:       mayorista,
+        subdistribuidor: subdistribuidor,
+        segmento_pdv:    segmento,
+        departamento:    depto,
+        ciudad:          municipio,
+        valor_pedido:    Number(valorPedido),
+        descripcion:     document.querySelector('[name="descripcion"]').value.trim(),
+        foto_exito:      fotos[0],
+        foto_pedido:     fotos[1]
       };
 
       return fetch(APPS_SCRIPT_URL, {
@@ -493,17 +499,13 @@ document.getElementById('mainForm').addEventListener('submit', function(e) {
       btn.disabled = false;
       document.getElementById('mainForm').reset();
       document.getElementById('selectMunicipio').innerHTML = '<option value="">— Seleccione un departamento —</option>';
-      document.getElementById('fieldSubcategoria').style.display = 'none';
       fechaHoraAutomatica(); // restaurar fecha/hora tras reset
-      // Restaurar área de foto al estado inicial
-      var area        = document.getElementById('area-implementacion');
-      var placeholder = document.getElementById('placeholder-implementacion');
-      var prevImg     = area.querySelector('.upload-preview');
-      var prevOverlay = area.querySelector('.upload-overlay');
-      if (prevImg)     prevImg.remove();
-      if (prevOverlay) prevOverlay.remove();
-      area.classList.remove('has-image');
-      placeholder.style.display = '';
+      reiniciarFoto('area-exito', 'placeholder-exito');
+      reiniciarFoto('area-pedido', 'placeholder-pedido');
+      setTimeout(function() {
+        btn.innerHTML = BTN_ENVIAR;
+        btn.style.background = '';
+      }, 4000);
     })
     .catch(function(err) {
       console.error('Error al enviar:', err);
@@ -518,36 +520,7 @@ var style = document.createElement('style');
 style.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
 document.head.appendChild(style);
 
-// ── 5. LÓGICA CAMPAÑA POR NEGOCIO ───────────────────────────────────────────
-var campanasPorNegocio = {
-  'Baños y Cocinas':       ['POP juntos por el agua','Lanzamiento Habitart','Regadera Riva'],
-  'Revestimiento':         ['Paredes CLACOM', 'Migración 30x60', 'Mueble listones','Muestras fogones poblaciones-espinas','Habitart Pisos 60x121','Habitart Pisos 50x100', 'POP atributos RV','Minimundo de DC','Exhibidores de DC 2026','Tablero Mosaicos'],
-  'Materiales y Pinturas': ['POP generico','POP nueva imagen pinturas','Souvenirs Consentrese Red Azul','POP Temporada de Impermeabilizantes'],
-  'Transversal':           ['Habitart POP','Legalización carrito ganador'],
-};
-
-document.getElementById('selectCategoria').addEventListener('change', function() {
-  var fieldSub  = document.getElementById('fieldSubcategoria');
-  var selectSub = document.getElementById('selectSubcategoria');
-  var negocio   = this.value;
-  var opciones  = campanasPorNegocio[negocio] || [];
-  selectSub.innerHTML = '<option value="">Seleccionar campaña…</option>';
-  selectSub.required  = false;
-  selectSub.value     = '';
-  if (negocio && opciones.length > 0) {
-    opciones.forEach(function(op) {
-      var opt = document.createElement('option');
-      opt.value = op; opt.textContent = op;
-      selectSub.appendChild(opt);
-    });
-    fieldSub.style.display = '';
-    selectSub.required = true;
-  } else {
-    fieldSub.style.display = 'none';
-  }
-});
-
-// ── 6. PREVISUALIZACIÓN DE FOTO ─────────────────────────────────────────────
+// ── 7. PREVISUALIZACIÓN DE FOTOS ────────────────────────────────────────────
 function activarPreview(inputId, areaId, placeholderId, tagClase, tagTexto) {
   var input       = document.getElementById(inputId);
   var area        = document.getElementById(areaId);
@@ -583,7 +556,19 @@ function activarPreview(inputId, areaId, placeholderId, tagClase, tagTexto) {
   });
 }
 
-activarPreview('input-implementacion', 'area-implementacion', 'placeholder-implementacion', 'after', 'Implementación');
+function reiniciarFoto(areaId, placeholderId) {
+  var area        = document.getElementById(areaId);
+  var placeholder = document.getElementById(placeholderId);
+  var prevImg     = area.querySelector('.upload-preview');
+  var prevOverlay = area.querySelector('.upload-overlay');
+  if (prevImg)     prevImg.remove();
+  if (prevOverlay) prevOverlay.remove();
+  area.classList.remove('has-image');
+  placeholder.style.display = '';
+}
+
+activarPreview('input-exito',  'area-exito',  'placeholder-exito',  'after',  'Foto de éxito');
+activarPreview('input-pedido', 'area-pedido', 'placeholder-pedido', 'before', 'Pedido');
 
 // ── INIT ────────────────────────────────────────────────────────────────────
 fechaHoraAutomatica();
