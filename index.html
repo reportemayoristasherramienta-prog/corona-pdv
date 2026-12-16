@@ -466,6 +466,15 @@ document.getElementById('mainForm').addEventListener('submit', function(e) {
   // Leer fotos como base64
   var fotoExito  = document.querySelector('[name="foto_exito"]').files[0]  || null;
   var fotoPedido = document.querySelector('[name="foto_pedido"]').files[0] || null;
+  if (!fotoExito || !fotoPedido) {
+  alert('Debes adjuntar la foto de éxito y la foto del pedido para guardar el reporte.');
+
+  btn.disabled = false;
+  btn.innerHTML = BTN_ENVIAR;
+  btn.style.background = '';
+
+  return;
+}
 
   Promise.all([fileToBase64(fotoExito), fileToBase64(fotoPedido)])
     .then(function(fotos) {
