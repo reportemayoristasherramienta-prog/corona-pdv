@@ -263,7 +263,7 @@
       <div class="field">
         <label>Valor Total de Pedido Corona con IVA</label>
         <input type="text" name="valor_pedido" id="valorPedido" inputmode="numeric" autocomplete="off" placeholder="Ej: 2500000">
-        <span class="field-hint">Ingresa el valor total del pedido, incluido IVA, en pesos colombianos.
+        <span class="field-hint">Ingresa el valor total del pedido, incluido IVA.
   Solo números, sin puntos ni comas.</span>
       </div>
       <div class="field">
@@ -282,40 +282,61 @@
       <span class="card-title">Evidencia Fotográfica</span>
     </div>
     <div class="card-body single">
-      <div class="upload-grid">
-        <div class="upload-area" id="area-exito">
-          <input type="file" name="foto_exito" id="input-exito" accept="image/*" required>
-          <div class="upload-placeholder" id="placeholder-exito">
-            <div class="upload-icon">📷</div>
-            <span class="tag after">● Foto de éxito</span>
-            <span class="upload-label">Bloque de marca y POP</span>
-            <span class="upload-hint">Haz clic o toca para cargar</span>
-          </div>
-        </div>
-<!-- INSTRUCCIÓN PARA EL COLLAGE -->
-<p class="field-hint" style="margin-top:10px;">
-  <strong>¿Necesitas adjuntar varias fotos?</strong><br>
-  Este campo permite cargar una sola imagen.
-  Abre la galería de tu celular, selecciona las fotos
-  y elige Crear → Collage. Guarda el collage y adjúntalo aquí.
-</p>
-        <div class="upload-area" id="area-pedido">
-<input type="file" name="foto_pedido" id="input-pedido" accept="image/*">
-          <div class="upload-placeholder" id="placeholder-pedido">
-            <div class="upload-icon">🧾</div>
-            <span class="tag before">● Pedido</span>
-            <span class="upload-label">Foto del pedido en visita</span>
-            <span class="upload-hint">Haz clic o toca para cargar</span>
-          </div>
-        </div>
+ <div class="upload-grid">
+
+  <!-- FOTO DE ÉXITO -->
+  <div class="field">
+
+    <div class="upload-area" id="area-exito">
+      <input type="file"
+             name="foto_exito"
+             id="input-exito"
+             accept="image/*"
+             required>
+
+      <div class="upload-placeholder" id="placeholder-exito">
+        <div class="upload-icon">📷</div>
+        <span class="tag after">● Foto de éxito</span>
+        <span class="upload-label">Bloque de marca y POP</span>
+        <span class="upload-hint">Haz clic o toca para cargar</span>
       </div>
     </div>
+
+    <p class="field-hint" style="margin-top:10px; line-height:1.5;">
+      <strong>¿Necesitas adjuntar varias fotos?</strong><br>
+      Este campo permite una sola imagen.
+      Desde la galería de tu celular, selecciona las fotos,
+      crea un collage y adjúntalo aquí.
+    </p>
+
   </div>
-<p class="field-hint" style="margin-top:10px;">
-  Toma una foto donde se vean claramente las referencias,
-  cantidades y el valor total del pedido.
-  <strong>No incluyas precios unitarios.</strong>
-</p>
+
+  <!-- FOTO DEL PEDIDO -->
+  <div class="field">
+
+    <div class="upload-area" id="area-pedido">
+      <input type="file"
+             name="foto_pedido"
+             id="input-pedido"
+             accept="image/*">
+
+      <div class="upload-placeholder" id="placeholder-pedido">
+        <div class="upload-icon">🧾</div>
+        <span class="tag before">● Pedido</span>
+        <span class="upload-label">Foto del pedido (opcional)</span>
+        <span class="upload-hint">Haz clic o toca para cargar</span>
+      </div>
+    </div>
+
+    <p class="field-hint" style="margin-top:10px; line-height:1.5;">
+      Toma una foto donde se vean claramente
+      las referencias, cantidades y el valor total del pedido.
+      <strong>No incluyas precios unitarios.</strong>
+    </p>
+
+  </div>
+
+</div>
   <!-- Submit -->
   <div class="submit-wrap">
     <button type="submit" class="btn-submit">
